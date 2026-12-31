@@ -17,7 +17,7 @@ export default async function Page({ params }: PageProps<"/app/places/[id]">) {
       <h1>{place.name}</h1>
       {place.address && <p>{place.address}</p>}
       <PlaceWalk place={{ id, name: place.name }} first={p.stops} readOnly={!can} />
-      {can && <details className="about"><summary>Edit or delete this place</summary><EditPlace place={{ id, name: place.name, address: place.address, kind: place.kind, used: place.used }} /><Do path={`/api/places/${id}`} method="DELETE" then="/app" confirm={`Delete ${place.name}, its answers and its photos?`}>Delete this place</Do></details>}
+      {can && <details className="about"><summary>Edit or delete this place</summary><EditPlace place={{ id, name: place.name, address: place.address, kind: place.kind, used: place.used }} /><Do path={`/api/places/${id}`} method="DELETE" then="/app" confirm={`Delete ${place.name}, its answers and its photos? A photo in an adopted plan stays with that plan.`}>Delete this place</Do></details>}
     </>
   );
 }
