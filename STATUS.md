@@ -24,7 +24,7 @@ Clearwidth, first version. Checked December 31, 2026. Port 5224.
 
 From a clean copy on December 31, 2026:
 
-- Unit and API tests: 427 passed. Type check clean. `npm audit`: 0 known problems.
+- Unit and API tests: 433 passed on January 1, 2027. Type check clean. `npm audit`: 0 known problems.
 - Browser tests, laptop and 360 px phone: 22 of 22 passed. The page width is compared with the size asked for.
 - `docker compose up --build`: builds, starts, answers the health check and serves the home page.
 - Lighthouse: performance 94 or 95 and accessibility 99 or 100 on the home, pricing and method pages. The home page weighs 234 KB.
