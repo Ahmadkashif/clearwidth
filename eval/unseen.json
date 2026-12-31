@@ -1,0 +1,44 @@
+{"about":"The other five buildings of the same survey. Kept shut until the questions, limits, prices and this scoring were frozen, then scored once.",
+ "source":"https://www.eastham-ma.gov/DocumentCenter/View/1570",
+ "places":[
+ {"name":"Chamber of Commerce","total":6900,"findings":[
+  ["Parking lot","parking","parking.spaces",0],["Parking lot","parking","parking.van",0],
+  ["Main entrance","entrance","entrance.latch",null],["Inside door","door","door.latch",null],["Main entrance","entrance","entrance.width",29.75],["Main entrance","entrance","entrance.handle","no"],
+  ["Counter","counter","counter.height",43],["Outdoor brochures","controls","controls.high",null],["Outdoor brochures","controls","controls.space","no"],["Trash","controls","controls.space","no"],["Trash path","route","route.firm","no"]]},
+ {"name":"Public Works","total":7350,"findings":[
+  ["Parking lot","parking","parking.aisle","no"],["Parking lot","parking","parking.signheight",44],["Outside handrails","ramp",null,"rough wooden handrails"],
+  ["Natural Resources entrance","entrance","entrance.latch",9],["Water office entrance","entrance","entrance.latch",9],["Office","hall","hall.sticks","yes"],["Brochures","controls","controls.high",null,2]]},
+ {"name":"Public Library","total":20250,"findings":[
+  ["Parking lot","parking","parking.van",0],["Parking lot","parking","parking.slope",2.5],["Historic entrance","entrance","entrance.sign","no"],
+  ["Trash","controls","controls.space","no"],["Trash path","route",null,"path to the bin blocked by a bicycle rack, no width given"],["Terrace table","tables","tables.one","no"],["Terrace door","door",null,"push side latch space 6 in"],
+  ["Outdoor stairs","stairs","stairs.rails","no"],["Computer tables","tables","tables.one","no"],["Computer tables","tables",null,"printer computer over 36 in"],["Conference room door","door","door.latch",null],["Other doors","door","door.latch",null],["Other doors","door",null,"push side space blocked"],
+  ["Fountain","fountain","fountain.two","no"],["Defibrillator","hall","hall.sticks","yes"],
+  ["Women's restroom","restroom",null,"towel dispenser sticks out"],["Women's restroom","restroom","restroom.hook",54],["Women's restroom","restroom","restroom.sidebar",48],["Women's restroom","restroom",null,"rear bar off centre"],
+  ["Men's restroom","restroom",null,"paper dispenser sticks out"],["Men's restroom","restroom","restroom.hook",54],["Meeting room","hall","hall.sticks","yes"],
+  ["Stairs","stairs",null,"step edges, a state rule"],["Stairs","stairs",null,"rail ends not rounded, a state rule"],["Program room","kitchen","kitchen.knees","no"],
+  ["Lower restroom","restroom",null,"paper dispenser sticks out"],["Lower restroom","restroom","restroom.latch",null]]},
+ {"name":"Council on Aging","total":114400,"findings":[
+  ["Lower lot","parking",null,"markings worn away"],["Lower lot","parking","parking.aisle","no"],["Lower lot","parking","parking.van",0],["Lower lot","parking","parking.bumps","yes"],["Lower lot","parking","parking.signheight",null],
+  ["Upper lot","parking",null,"markings worn away"],["Upper lot","parking","parking.aisle","no"],["Upper lot","parking","parking.van",0],["Upper lot","parking","parking.slope",3],["Upper lot","parking","parking.signheight",50],
+  ["Drop-off","parking",null,"markings worn away"],["Drop-off","parking","parking.aisle","no"],["Drop-off","parking","parking.van",0],["Drop-off","parking","parking.slope",4.5],
+  ["Upper lot ramp","ramp","ramp.slope",9.6],["Upper lot ramp","ramp","ramp.rails","no"],
+  ["Deck ramp","ramp","ramp.ends","no"],["Deck ramp","ramp",null,"rail ends not rounded, a state rule"],
+  ["Conference room ramp","ramp","ramp.cross",5],["Conference room ramp","ramp",null,"rail ends not rounded, a state rule"],["Conference room ramp","ramp",null,"step at the foot of the ramp"],
+  ["Reception ramp","ramp","ramp.slope",9],["Reception ramp","ramp","ramp.ends","no"],["Reception ramp","ramp",null,"rail ends not rounded, a state rule"],["Reception ramp","ramp","ramp.rails","no"],["Reception ramp","ramp","ramp.railheight",33],
+  ["Hallway entrance","entrance","entrance.sign","no"],["Hallway entrance","entrance",null,"rail ends not rounded, a state rule"],
+  ["Outdoor stairs","stairs","stairs.ends","no"],["Outdoor stairs","stairs","stairs.railheight",29],["Outdoor stairs","stairs",null,"step edges, a state rule"],["Outdoor stairs","stairs","stairs.open","yes"],
+  ["Main entrance","entrance","entrance.threshold",null],["Lower hall","hall","hall.sticks","yes"],["Lower hall","hall",null,"headroom 77 in"],
+  ["Restroom 1","restroom","restroom.sign","no"],["Restroom 1","restroom","restroom.latch",5.5],["Restroom 1","restroom",null,"cabinet sticks out"],["Restroom 1","restroom",null,"side bar starts 19.5 in from the back wall"],["Restroom 1","restroom","restroom.barheight",31.5],["Restroom 1","restroom","restroom.paper",null],["Restroom 1","restroom","restroom.pipes","no"],
+  ["Restroom 2","restroom","restroom.sign","no"],["Restroom 2","restroom","restroom.latch",5.5],["Restroom 2","restroom",null,"cabinet sticks out"],["Restroom 2","restroom","restroom.barheight",31.5],["Restroom 2","restroom","restroom.paper",null],["Restroom 2","restroom","restroom.flush","no"],["Restroom 2","restroom","restroom.pipes","no"],["Restroom 2","restroom","restroom.hook",null],
+  ["Lift","elevator",null,"no floor space at the lift control"],["Lift door","door","door.latch",null],["Stairs","stairs","stairs.ends","no"],["Stairs","stairs",null,"rail ends not rounded, a state rule"],["Stairs","stairs","stairs.rails","no"],
+  ["Stage","meeting","meeting.stage","no"],["Service counter","counter","counter.height",43],["Computer room","door","door.width",29.5],["Common room","door","door.latch",12],
+  ["Restroom 3","restroom","restroom.sign","no"],["Restroom 3","restroom","restroom.latch",4.5],["Restroom 3","restroom","restroom.barheight",null],["Restroom 3","restroom","restroom.barheight",null],["Restroom 3","restroom","restroom.paper",null],["Restroom 3","restroom","restroom.centre",22],["Restroom 3","restroom","restroom.flush","no"],["Restroom 3","restroom","restroom.pipes","no"],["Restroom 3","restroom","restroom.hook",null],
+  ["Restroom 4","restroom","restroom.sign","no"],["Restroom 4","restroom","restroom.latch",4.5],["Restroom 4","restroom","restroom.barheight",null],["Restroom 4","restroom","restroom.barheight",null],["Restroom 4","restroom","restroom.paper",null],["Restroom 4","restroom","restroom.centre",21.5],["Restroom 4","restroom","restroom.pipes","no"],["Restroom 4","restroom","restroom.hook",null],
+  ["Kitchen","kitchen","kitchen.sink",36],["Kitchen","kitchen","kitchen.knees","no"],["Kitchen","kitchen",null,"cooktop 36 in high"],["Kitchen","kitchen","kitchen.stove","no"],["Kitchen","kitchen",null,"microwave over 48 in"],["Kitchen","kitchen",null,"phone over 48 in"],["Kitchen door","door","door.handle","no"]]},
+ {"name":"Transfer Station","total":35050,"findings":[
+  ["Office lot","parking","parking.bumps","yes"],["Old office ramp","ramp","ramp.slope",8.8],["Old office ramp","ramp","ramp.rails","no"],["Path to the new ramp","route","route.firm","no"],
+  ["Counter","hall","hall.sticks","yes"],["Screen","hall","hall.sticks","yes"],["Office door","door",null,"push side space blocked"],
+  ["Exchange ramp","ramp","ramp.slope",12.5],["Exchange ramp","ramp","ramp.rails","no"],["Exchange ramp","ramp","ramp.edges","no"],["Exchange ramp","ramp",null,"too narrow once rails are added"],
+  ["Exchange door","entrance","entrance.threshold",2],["Exchange door","entrance","entrance.handle","no"],["Exchange side door","entrance","entrance.sign","no"],["Exchange side steps","stairs","stairs.rails","no"],["Exchange side door","entrance",null,"handle and lock on a door that is not accessible"],
+  ["Exchange inside","hall",null,"headroom 73 in"],["Recycling lot","parking","parking.spaces",0],["Recycling lot","parking","parking.van",0],["Recycling bins","controls","controls.high",null],["Recycling lot path","route","route.sticks","yes"]]}
+ ]}

@@ -1,0 +1,25 @@
+{"about":"Findings of a consultant's survey of four public buildings in Eastham, Massachusetts, put into our question ids. Used while building.",
+ "source":"https://www.eastham-ma.gov/DocumentCenter/View/1570",
+ "places":[
+ {"name":"Town Hall","total":37475,"findings":[
+  ["Parking lot","parking","parking.aisle","no"],["Parking lot","parking","parking.aislewidth",null],["Parking lot","parking","parking.slope",4.1],["Parking lot","parking","parking.close","no"],["Parking lot","parking","parking.signheight",40],
+  ["Front entrance","entrance","entrance.sign","no"],["Walkway","route","route.lip",null],["Ramp","ramp",null,"lower handrail for children 21 in high"],["Ramp","ramp","ramp.rails","no"],["Ramp","ramp","ramp.landing",6.2],["Path from the field","route","route.slope",7],["Path from the field","route","route.curbs","no"],["Front entrance","entrance","entrance.bell",66],
+  ["Payment box","controls","controls.over",48],["Mailbox","controls","controls.space","no"],["Side entrances","entrance","entrance.sign","no",2],
+  ["Women's restroom, lower","restroom","restroom.depth",45.5],["Women's restroom, lower","restroom","restroom.pipes","no"],["Women's restroom, lower","restroom","restroom.mirror",43],["Women's restroom, lower","restroom","restroom.flush","no"],
+  ["Men's restroom, lower","restroom","restroom.depth",45.5],["Men's restroom, lower","restroom","restroom.pipes","no"],["Men's restroom, lower","restroom","restroom.mirror",43],
+  ["Small hearing room","door","door.latch",16.5],["Kitchen","kitchen","kitchen.knees","no"],["Kitchen","kitchen","kitchen.stove","no"],["Counters","counter","counter.height",42,3],["Counters","counter",null,"computers mounted over 36 in"],
+  ["Women's restroom, first floor","restroom","restroom.latch",7],["Women's restroom, first floor","restroom","restroom.towels",53],["Women's restroom, first floor","restroom","restroom.pipes","no"],["Women's restroom, first floor","restroom","restroom.hook",63],["Women's restroom, first floor","restroom","restroom.flush","no"],
+  ["Men's restroom, first floor","restroom","restroom.latch",7],["Men's restroom, first floor","restroom","restroom.towels",53],["Men's restroom, first floor","restroom","restroom.pipes","no"],["Men's restroom, first floor","restroom","restroom.hook",63]]},
+ {"name":"Town Hall Annex","total":3800,"findings":[
+  ["Parking lot","parking","parking.signheight",null],["Parking lot","parking","parking.bumps","yes"],["Walkway","route","route.lip",null],["Main entrance","entrance","entrance.latch",14],["Main entrance","entrance","entrance.threshold",1.25]]},
+ {"name":"Police Station","total":21275,"findings":[
+  ["Parking lot","parking","parking.aislewidth",54],["Parking lot","parking","parking.slope",2.5],["Visitor parking","parking","parking.spaces",0],
+  ["Walkway","route","route.slope",5.5],["Main entrance","entrance","entrance.landing",3],["Reception counter","counter","counter.height",48],["Intercom","controls","controls.high",56],
+  ["Men's restroom","restroom","restroom.sign","no"],["Men's restroom","restroom","restroom.sidebar",48],["Men's restroom","restroom","restroom.mirror",42],["Men's restroom","restroom","restroom.centre",18.25],
+  ["Women's restroom","restroom","restroom.sign","no"],["Women's restroom","restroom","restroom.sidebar",48],["Women's restroom","restroom","restroom.mirror",42],["Women's restroom","restroom","restroom.centre",18.5],["Women's restroom","restroom","restroom.paper",null],["Women's restroom","restroom","restroom.flush","no"],
+  ["Brochures","controls","controls.high",79,3],["Holding cell","restroom",null,"cell sink knee space"],["Holding cell","restroom",null,"cell toilet grab bars"]]},
+ {"name":"Fire Station","total":4600,"findings":[
+  ["Parking lot","parking","parking.signheight",40],["Parking lot","parking","parking.bumps","yes"],["Curb ramp","curb","curb.slope",11.2],["Curb ramp","curb","curb.landing",null],["Walkway","route","route.width",null],["Main entrance","entrance","entrance.landing",5],
+  ["Emergency alarm","controls","controls.space","no"],["Main entrance","entrance","entrance.sticks","yes"],["Main entrance","entrance",null,"outside door over 5 lb, a state rule"],
+  ["Restroom","restroom","restroom.latch",null],["Restroom","restroom","restroom.sign","no"],["Restroom","restroom","restroom.sidebar",49],["Restroom","restroom","restroom.paper",null]]}
+ ]}
