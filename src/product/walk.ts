@@ -7,6 +7,7 @@ import { buildPlan, type Comment, type PlacePlus, type PlanDocument, type Settin
 import { type PlaceKind, placeKinds, type Use } from "../engine/places.ts";
 import type { StopIn } from "../engine/work.ts";
 import { type Scoped } from "../server/scoped.ts";
+import { dayOf, today } from "../server/zone.ts";
 
 export type Place = { id: string; name: string; address: string; kind: PlaceKind; used: Use; created_at: string };
 export type Stop = { id: string; place_id: string; kind: Kind; name: string; built: Built; sort: number };
@@ -76,7 +77,10 @@ export type AnswerRow = ReturnType<typeof asAnswer>;
 
 export const nextYear = () => new Date().getFullYear() + 1;
 export function draftOf(data: Scoped): PlanRow {
-  return data.list<PlanRow>("plan", { where: { adopted_at: null }, limit: 1 })[0] ?? data.insert<PlanRow>("plan", { start_year: nextYear() });
+  const old = data.list<PlanRow>("plan", { where: { adopted_at: null }, limit: 1 })[0];
+  if (old) return old;
+  const made = data.insert<PlanRow>("plan", { start_year: nextYear() });
+  return data.update<PlanRow>("plan", made.id, { start_year: +today({ id: made.workspace_id }).slice(0, 4) + 1 });
 }
 export const pricesOf = (data: Scoped) => Object.fromEntries(data.list<{ fix_id: string; price: number }>("price").map((p) => [p.fix_id, p.price]));
 export const commentsOf = (data: Scoped) => data.list<CommentRow>("comment", { limit: 5000 });
@@ -84,7 +88,7 @@ export const commentsOf = (data: Scoped) => data.list<CommentRow>("comment", { l
 /** The plan as it is now. An adopted row gives back the copy that was kept. */
 export function documentOf(data: Scoped, town: string, row: PlanRow = draftOf(data)): PlanDocument {
   if (row.document) return JSON.parse(row.document) as PlanDocument;
-  const { id: _, workspace_id: _w, adopted_at: _a, adopted_on: _o, adopted_by: _b, document: _d, created_at: _c, ...settings } = row;
-  return buildPlan({ town, made: new Date().toISOString().slice(0, 10), places: loadPlaces(data), settings, prices: pricesOf(data), comments: commentsOf(data).map(({ name, body, place, created_at, answer, answered_by }) => ({ name, body, place, created_at, answer, answered_by })) });
+  const { id: _, workspace_id: _w, adopted_at: _a, adopted_on: _o, adopted_by: _b, document: _d, created_at: _c, ...settings } = row, ws = { id: row.workspace_id };
+  return buildPlan({ town, made: today(ws), places: loadPlaces(data), settings, prices: pricesOf(data), comments: commentsOf(data).map(({ name, body, place, created_at, answer, answered_by }) => ({ name, body, place, created_at: dayOf(ws, created_at), answer, answered_by })) });
 }
 export const safeName = (s: string) => s.replace(/[^\w -]+/g, "").trim().slice(0, 60) || "Plan";

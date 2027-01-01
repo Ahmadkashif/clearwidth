@@ -7,13 +7,14 @@ import { record } from "../server/audit.ts";
 import { db } from "../server/db.ts";
 import { saveFile } from "../server/files.ts";
 import type { Scoped } from "../server/scoped.ts";
+import { dayOf } from "../server/zone.ts";
 import { fine, type Walk, walks } from "./sample.ts";
 import { loadPlaces, type Place, type Reading, type Stop } from "./walk.ts";
 
 const DAY = 86400_000;
 /** Fills a sample workspace. Used by "try it with sample data" and by `npm run seed`. Every name is made up. */
 export async function seedSample({ id, data }: { id: string; data: Scoped }) {
-  const at = (days: number, minutes = 0) => new Date(Date.now() - days * DAY + minutes * 60_000).toISOString(), date = (days: number) => at(days).slice(0, 10), year = new Date().getFullYear();
+  const at = (days: number, minutes = 0) => new Date(Date.now() - days * DAY + minutes * 60_000).toISOString(), date = (days: number) => dayOf({ id }, at(days)), year = +date(0).slice(0, 4);
   const DANA = "Dana Whitlock", PAT = "Pat Okafor", lines: [string, string, string, string, unknown?, unknown?][] = [];
   const say = (when: string, who: string, action: string, subject: string, before?: unknown, after?: unknown) => lines.push([when, who, action, subject, before, after]);
   const photo = async (name: string) => (await saveFile(id, null, { name: `${name}.png`, bytes: readFileSync(join(process.cwd(), "src/product/sample", `${name}.png`)) })).id;

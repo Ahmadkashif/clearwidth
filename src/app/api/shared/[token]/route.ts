@@ -1,6 +1,7 @@
 import { planPdf } from "@/product/pdf";
 import { documentOf, NewComment, type PlanRow, safeName } from "@/product/walk";
 import { download, visitor } from "@/server/api";
+import { today } from "@/server/zone";
 import { Oops } from "@/server/errors";
 import { scoped } from "@/server/scoped";
 
@@ -9,7 +10,7 @@ export const POST = visitor<PlanRow>("plan", async ({ visit, body }) => {
   const { website, ...c } = await body(NewComment);
   if (website) return; // Only a program fills a field that people can't see.
   if (visit.row.adopted_at) throw new Oops(409, "This plan is adopted, so comments are closed. Contact the official named in it.");
-  if (visit.row.comments_until && new Date().toISOString().slice(0, 10) > visit.row.comments_until) throw new Oops(409, `Comments closed on ${visit.row.comments_until}. You can still contact the official named in the plan.`);
+  if (visit.row.comments_until && today({ id: visit.workspaceId }) > visit.row.comments_until) throw new Oops(409, `Comments closed on ${visit.row.comments_until}. You can still contact the official named in the plan.`);
   const data = scoped(visit.workspaceId);
   if (data.count("comment") >= 5000) throw new Oops(409, "No more comments fit here. Contact the official named in the plan.");
   data.insert("comment", { ...c, plan_id: visit.row.id });

@@ -175,6 +175,10 @@ test("a small town walks, prices, asks the public and adopts", async ({ page, br
   await signIn(page, email, "a brand new password");
   await expect(page.getByRole("heading", { name: "Village Hall" })).toBeVisible();
   await page.goto("/app/settings");
+  // The zone came from the browser when the workspace was made.
+  const zone = page.getByRole("combobox", { name: "Time zone" }); await expect(zone).toHaveValue(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone));
+  await zone.selectOption("America/Los_Angeles"); await page.getByRole("button", { name: "Save time zone" }).click(); await expect(page.getByText("Saved.")).toBeVisible();
+  await page.reload(); await expect(zone).toHaveValue("America/Los_Angeles");
   const zip = await bytes(page, () => page.getByRole("link", { name: "Download everything" }).click());
   expect(zip.name).toMatch(/\.zip$/);
   await page.getByRole("button", { name: "Delete workspace" }).click();
@@ -264,6 +268,7 @@ test("invite a colleague, who can walk but not adopt or delete", async ({ page, 
   await theirs.goto("/app/plan");
   await expect(theirs.getByText("Only an owner of this workspace can adopt it.")).toBeVisible();
   await theirs.goto("/app/settings");
+  await expect(theirs.getByText("An owner can change it.")).toBeVisible(); await expect(theirs.getByRole("combobox", { name: "Time zone" })).toHaveCount(0);
   await expect(theirs.getByRole("button", { name: "Delete workspace" })).toHaveCount(0);
   await other.close();
 });
@@ -278,7 +283,7 @@ test("the sample town fills every screen", async ({ page }) => {
   await checkPage(page);
   for (const path of ["barriers", "plan", "prices", "history", "settings"]) { await page.goto(`/app/${path}`); await expect(page.getByText(/No comments yet|None yet|No barriers yet/)).toHaveCount(0); await checkPage(page); }
   await page.goto("/app/plan");
-  await page.getByRole("link", { name: /^Adopted March/ }).click();
+  await page.getByRole("link", { name: /^Adopted .* by Dana Whitlock/ }).click();
   await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
   await checkPage(page);
   await page.goto("/app/settings"); await expect(page.getByText("Pat Okafor")).toBeVisible();

@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { grievanceText, noticeText } from "@/engine/plan";
 import type { PlanRow } from "@/product/walk";
 import { Area, Pick } from "./fields";
@@ -60,15 +60,13 @@ export function AnswerForm({ id, answer }: { id: string; answer: string | null }
   if (!open) return <button type="button" onClick={() => setOpen(true)}>Change the answer</button>;
   return <Form button="Save answer" action={async (v) => { await send(`/api/comments/${id}`, { answer: v.answer }, "PATCH"); setOpen(false); router.refresh(); }}><Area label="Your answer" name="answer" rows={3} required defaultValue={answer ?? ""} maxLength={3000} hint="It is printed in the plan." /></Form>;
 }
-export function AdoptForm({ name, waits }: { name: string; waits: string | null }) {
-  const router = useRouter(), [today, setToday] = useState("");
-  // The day where the person is, not where the server is.
-  useEffect(() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); setToday(d.toISOString().slice(0, 10)); }, []);
+export function AdoptForm({ name, waits, today }: { name: string; waits: string | null; today: string }) {
+  const router = useRouter();
   if (waits) return <p>Not yet. {waits}</p>;
   return (
     <Form button="Adopt this plan" action={async (v) => { const { id } = await send<{ id: string }>("/api/plan/adopt", { name: v.name, on: v.on, sure: v.sure === "yes" }); router.push(`/app/plans/${id}`); }}>
       <Field label="Full name of the person who adopts it" name="name" defaultValue={name} maxLength={100} autoComplete="name" />
-      <Field key={today} label="Day it was adopted" name="on" type="date" defaultValue={today} />
+      <Field label="Day it was adopted" name="on" type="date" defaultValue={today} />
       <p className="tick"><input id="adopt-sure" type="checkbox" name="sure" value="yes" required /><label htmlFor="adopt-sure">I have read the plan and the town accepts it.</label></p>
     </Form>
   );

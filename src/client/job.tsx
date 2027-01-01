@@ -10,12 +10,11 @@ import { send } from "./send";
 
 const num = (t: string) => { if (!t.trim()) return null; const n = Number(t.replace(/[$,\s]/g, "")); if (!Number.isFinite(n)) throw new Error(`We can't read "${t}" as a number.`); return n; };
 /** One piece of work, and what the town decides about it. */
-export function JobActions({ job, readOnly }: { job: Job; readOnly: boolean }) {
+export function JobActions({ job, readOnly, today }: { job: Job; readOnly: boolean; today: string }) {
   const [open, setOpen] = useState<"" | "change" | "done" | "other">(""), [fix, setFix] = useState(job.fixId), router = useRouter();
   if (readOnly) return null;
   const own = job.problems.filter((p) => p.own).map((p) => p.reading), all = job.problems.map((p) => p.reading), f = fixById.get(fix)!, same = fix === job.fixId;
   const save = async (readings: string[], change: object) => { await send("/api/decide", { readings, change }); setOpen(""); router.refresh(); };
-  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   return (
     <div className="job-actions">
       <p className="row">{([["change", "Change fix, size or year"], ["done", "It is fixed"], ["other", "Handle it another way"]] as const).map(([k, t]) => <button key={k} type="button" aria-expanded={open === k} onClick={() => setOpen(open === k ? "" : k)}>{t}</button>)}</p>
@@ -26,7 +25,7 @@ export function JobActions({ job, readOnly }: { job: Job; readOnly: boolean }) {
         <Field label="Year" name="year" required={false} inputMode="numeric" defaultValue={job.pinned && job.year ? String(job.year) : ""} placeholder={job.year ? `${job.year}, from the budget` : "From the budget"} hint="Leave empty and the budget decides." />
       </Form>}
       {open === "done" && <Form button="Mark as fixed" action={async (v) => { await save(all, { done_on: v.on, done_note: v.note || null }); }}>
-        <Field label="Day it was done" name="on" type="date" defaultValue={today.toISOString().slice(0, 10)} />
+        <Field label="Day it was done" name="on" type="date" defaultValue={today} />
         <Field label="What was done" name="note" required={false} maxLength={500} placeholder="Measured again: 34 inches" hint="Write the new measurement. It goes in the plan." />
       </Form>}
       {open === "other" && <Form button="Save" action={async (v) => { await save(own, { other_way: v.how }); }}>
