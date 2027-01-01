@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { byId, checks, checksFor, kinds, type Kind } from "@/engine/checks";
 import { fixById, fixes } from "@/engine/fixes";
 import { judgeStop } from "@/engine/judge";
@@ -9,7 +9,7 @@ import { documentOf, loadPlaces } from "@/product/walk";
 import { db } from "@/server/db";
 import { scoped } from "@/server/scoped";
 import { Browser, type Person, signUp, upload } from "./helpers";
-import { addPlace, addStop, png } from "./isolation-cases";
+import { addPlace, addStop, linkTo, png } from "./isolation-cases";
 import { readPdf, readSheet } from "../read";
 
 const now = () => new Date().toISOString();
@@ -17,6 +17,12 @@ const doc = (p: Person): PlanDocument => documentOf(scoped(p.ws), "Alder Mills")
 /** Something a real walk would find: a good answer, and one that fails. */
 const good = (id: string) => { const c = byId.get(id)!; return c.unit === "yesno" ? { answer: c.good } : { value: c.unit === "count" ? 8 : c.min !== undefined ? c.min : c.max !== undefined ? c.max / 2 : 1 }; };
 const bad = (id: string) => { const c = byId.get(id)!; return c.unit === "yesno" ? { answer: c.good === "yes" ? "no" : "yes" } : { value: c.unit === "count" ? 0 : c.min !== undefined && c.min > 1 ? Math.floor(c.min / 2) : c.max! * 2 }; };
+/** Walks a place to the end and fills in the plan, so that it can be adopted. */
+async function finish(q: Person, place: string) {
+  for (let turn = 0; turn < 40; turn++) for (const s of loadPlaces(scoped(q.ws), place).at(0)!.stops) for (const f of judgeStop(s.kind, s.answers, "after")) if (f.state === "open") await q.ok("PUT", `/api/stops/${s.id}/answer`, { check: f.check.id, ...good(f.check.id), ...(f.check.id === "route.lip" ? { value: 1 } : {}), at: now() }); else if (f.state === "ask") await q.ok("PUT", `/api/stops/${s.id}/answer`, { check: f.check.id, value: f.answer!.value, unless: "no", at: now() });
+  await q.ok("PATCH", "/api/plan", { official_name: "Dana Whitlock", official_title: "Clerk", staff_50: "yes", streets: "yes", streets_note: "Four a year.", coordinator: "Pat", grievance: "Write to Pat.", notice: "We do not discriminate.", public_note: "Open meeting.", inspect_at: "Clerk's office" });
+}
+afterEach(() => { vi.useRealTimers(); });
 let p: Person;
 beforeAll(async () => { p = await signUp("Alder Mills"); db().prepare("update workspace set plan = 'region', stripe_status = 'active' where id = ?").run(p.ws); });
 
@@ -163,8 +169,7 @@ test("a plan is adopted only when it is ready, by an owner, and stays as it was"
   const q = await signUp("Alder Mills"), place = await addPlace(q, "Kiosk", "sidewalk"), body = { name: "Dana Whitlock", on: "2026-12-30", sure: true };
   const early = await q.post("/api/plan/adopt", body);
   expect([early.status, (await early.json()).error]).toEqual([409, expect.stringContaining("Finish the walk")]);
-  for (let turn = 0; turn < 40; turn++) for (const s of loadPlaces(scoped(q.ws), place).at(0)!.stops) for (const f of judgeStop(s.kind, s.answers, "after")) if (f.state === "open") await q.ok("PUT", `/api/stops/${s.id}/answer`, { check: f.check.id, ...good(f.check.id), ...(f.check.id === "route.lip" ? { value: 1 } : {}), at: now() }); else if (f.state === "ask") await q.ok("PUT", `/api/stops/${s.id}/answer`, { check: f.check.id, value: f.answer!.value, unless: "no", at: now() });
-  await q.ok("PATCH", "/api/plan", { official_name: "Dana Whitlock", official_title: "Clerk", staff_50: "yes", streets: "yes", streets_note: "Four a year.", coordinator: "Pat", grievance: "Write to Pat.", notice: "We do not discriminate.", public_note: "Open meeting.", inspect_at: "Clerk's office" });
+  await finish(q, place);
   expect(doc(q).needs.filter((n) => n.must && !n.ok)).toEqual([]);
   expect((await q.post("/api/plan/adopt", { ...body, sure: false })).status).toBe(400);
   expect((await q.post("/api/plan/adopt", { ...body, on: "2090-01-01" })).status).toBe(400);
@@ -181,4 +186,32 @@ test("an empty town still gets a plan it can open", async () => {
   const q = await signUp("Tiny"); await q.ok("PATCH", "/api/plan", { budget: 1000 });
   const { id } = db().prepare("select id from plan where workspace_id = ?").get(q.ws) as { id: string }, pdf = await readPdf(new Uint8Array(await (await q.get(`/api/plans/${id}/pdf`)).arrayBuffer()));
   expect(pdf.text).toContain("There is no work to schedule"); expect(pdf.colliding).toEqual([]);
+});
+
+// In the first two the day in UTC is one ahead, and in the last one it is one behind.
+test.each([["America/New_York", "2027-01-15T01:00:00Z", "2027-01-14"], ["America/Los_Angeles", "2027-01-15T01:00:00Z", "2027-01-14"], ["Asia/Tokyo", "2027-01-14T20:00:00Z", "2027-01-15"]])("%s: comments close, work is done and a plan is adopted by the day there", async (zone, moment, day) => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(moment) });
+  const next = (n: number) => new Date(Date.parse(day) + n * 86400_000).toISOString().slice(0, 10);
+  const q = await signUp("Alder Mills"); await q.ok("PUT", "/api/workspace/zone", { zone });
+  const token = await linkTo(q), until = async (d: string) => { await q.ok("PATCH", "/api/plan", { comments_until: d }); return (await new Browser().post(`/api/shared/${token}`, { body: "The ramp is steep" })).status; };
+  expect([await until(day), await until(next(-1))]).toEqual([200, 409]);
+  db().prepare("update comment set created_at = ? where workspace_id = ?").run(new Date(moment).toISOString(), q.ws); // The database has its own clock.
+  expect([doc(q).made, doc(q).comments[0].created_at]).toEqual([day, day]);
+
+  const place = await addPlace(q, "Kiosk", "sidewalk"), stop = await addStop(q, "ramp", place), { answer } = await q.ok("PUT", `/api/stops/${stop}/answer`, { check: "ramp.lip", value: 1, at: now() });
+  const done = async (done_on: string) => (await q.post("/api/decide", { readings: [answer.id], change: { done_on } })).status;
+  expect([await done(next(1)), await done(day)]).toEqual([400, 200]);
+
+  await finish(q, place);
+  const adopt = async (on: string) => (await q.post("/api/plan/adopt", { name: "Dana Whitlock", on, sure: true })).status;
+  expect([await adopt(next(1)), await adopt(day)]).toEqual([400, 200]);
+  // A new zone doesn't move a day that is saved.
+  await q.ok("PUT", "/api/workspace/zone", { zone: "Pacific/Honolulu" });
+  expect(db().prepare("select adopted_on from plan where workspace_id = ? and adopted_on is not null").all(q.ws)).toEqual([{ adopted_on: day }]);
+});
+
+test("on the evening of December 31 a new plan still starts next year", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-01T01:00:00Z") });
+  const q = await signUp(); await q.ok("PATCH", "/api/plan", { official_name: "Dana Whitlock" });
+  expect(db().prepare("select start_year from plan where workspace_id = ?").get(q.ws)).toEqual({ start_year: 2027 });
 });

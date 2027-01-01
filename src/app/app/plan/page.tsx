@@ -6,6 +6,7 @@ import { money } from "@/engine/numbers";
 import { ready } from "@/engine/plan";
 import { commentsOf, documentOf, draftOf, type PlanRow } from "@/product/walk";
 import { pageWorkspace } from "@/server/page";
+import { dayOf, today } from "@/server/zone";
 import { standing } from "@/server/plans";
 import { getShare } from "@/server/share";
 import { Mark, sayDay } from "@/ui/mark";
@@ -35,10 +36,10 @@ export default async function Page() {
         {can && <PublicForm plan={plan as PlanRow} />}
         <h3>Comments</h3>
         {comments.length === 0 && <p>No comments yet. Make a link and send it out.</p>}
-        <ul className="comments">{comments.map((c) => <li key={c.id}><p>{c.body}</p><p className="quiet-text">{c.name || "A resident"}, {sayDay(c.created_at)}{c.place && `, about ${c.place}`}</p>{c.answer && <p><b>{c.answered_by}:</b> {c.answer}</p>}{can && <AnswerForm key={c.answer} id={c.id} answer={c.answer} />}{can && ws.role === "owner" && <Do path={`/api/comments/${c.id}`} method="DELETE" confirm="Delete this comment? The history keeps a copy.">Delete comment</Do>}</li>)}</ul>
+        <ul className="comments">{comments.map((c) => <li key={c.id}><p>{c.body}</p><p className="quiet-text">{c.name || "A resident"}, {sayDay(dayOf(ws, c.created_at))}{c.place && `, about ${c.place}`}</p>{c.answer && <p><b>{c.answered_by}:</b> {c.answer}</p>}{can && <AnswerForm key={c.answer} id={c.id} answer={c.answer} />}{can && ws.role === "owner" && <Do path={`/api/comments/${c.id}`} method="DELETE" confirm="Delete this comment? The history keeps a copy.">Delete comment</Do>}</li>)}</ul>
       </section>
       <section id="adopt"><h2>Adopt the plan</h2><p>This keeps a copy exactly as it is now, with a name and a date. A new draft starts from it, so you can go on marking things as fixed.</p>
-        {!can ? <p>Choose a plan in Town to make changes.</p> : ws.role !== "owner" ? <p>Only an owner of this workspace can adopt it.</p> : <AdoptForm name={plan.official_name} waits={ready(d) ? null : open.find((n) => n.must)!.say} />}
+        {!can ? <p>Choose a plan in Town to make changes.</p> : ws.role !== "owner" ? <p>Only an owner of this workspace can adopt it.</p> : <AdoptForm today={today(ws)} name={plan.official_name} waits={ready(d) ? null : open.find((n) => n.must)!.say} />}
         <h3>Adopted plans</h3>{old.length ? <ul>{old.map((p) => <li key={p.id}><Link href={`/app/plans/${p.id}`}>Adopted {sayDay(p.adopted_on!)} by {p.adopted_by}</Link></li>)}</ul> : <p>None yet.</p>}
       </section>
     </>

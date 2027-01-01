@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CommentForm } from "@/client/plan-forms";
 import { documentOf, type PlanRow } from "@/product/walk";
 import { pageShare } from "@/server/page";
+import { today } from "@/server/zone";
 import { scoped } from "@/server/scoped";
 import { Logo } from "@/ui/logo";
 import { sayDay } from "@/ui/mark";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "ADA transition plan", robots: "noind
 
 export default async function Page({ params }: PageProps<"/s/[token]">) {
   const { token } = await params, { row, workspaceId, workspaceName } = await pageShare<PlanRow>("plan", token);
-  const d = documentOf(scoped(workspaceId), workspaceName, row), today = new Date().toISOString().slice(0, 10), closed = !!row.adopted_at || (!!row.comments_until && today > row.comments_until);
+  const d = documentOf(scoped(workspaceId), workspaceName, row), closed = !!row.adopted_at || (!!row.comments_until && today({ id: workspaceId }) > row.comments_until);
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
